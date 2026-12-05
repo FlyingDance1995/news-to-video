@@ -20,7 +20,7 @@ const PreviewOutput = ({ tabs }: { tabs: Tab[] }) => {
     loading: true,
     updating: false,
     error: null as string | null,
-    previewType: "Vertical" as "Vertical" | "Horizontal",
+    previewType: "Horizontal" as "Vertical" | "Horizontal",
     downloadOpen: false,
   });
   const abortController = useRef(new AbortController());
@@ -161,8 +161,8 @@ const PreviewOutput = ({ tabs }: { tabs: Tab[] }) => {
         <Tooltip title="Bố cục: dọc hoặc ngang">
           <Segmented
             options={[
-              { value: "Vertical", icon: <MobileOutlined /> },
               { value: "Horizontal", icon: <DesktopOutlined /> },
+              { value: "Vertical", icon: <MobileOutlined /> },
             ]}
             value={state.previewType}
             onChange={(value) => {

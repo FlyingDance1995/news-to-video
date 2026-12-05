@@ -20,9 +20,11 @@ class Settings(BaseSettings):
     config_root: Path = Field(default=Path("brands"))
 
     openai_api_key: str = ""
+    openai_base_url: str = ""
     openai_model: str = "gpt-4o-mini"
 
     elevenlabs_api_key: str = ""
+    ai33pro_api_key: str = Field(default="", alias="AI33_PRO_API_KEY")
 
     ffmpeg_bin: str = "ffmpeg"
     ffprobe_bin: str = "ffprobe"

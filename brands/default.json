@@ -1,8 +1,8 @@
 {
   "brand_name": "Default",
   "openai": {
-    "manuscriptModel": "gpt-4o",
-    "mediaModel": "gpt-4o"
+    "manuscriptModel": "gemini-3.8-flash",
+    "mediaModel": "gemini-3.8-flash"
   },
   "options": {
     "segmentPauseSeconds": 0.4
@@ -16,7 +16,7 @@
   },
   "people": {
     "default": {
-      "voice": "hmFd9o2cAm591QXCRbgD",
+      "voice": "elevenlabs_wyWA56cQNU2KqUW4eCsI",
       "model_id": "eleven_turbo_v2_5",
       "stability": 0.5,
       "similarity_boost": 0.8,
