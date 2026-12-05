@@ -7,11 +7,12 @@ import { prepareManuscript } from "./prepareManuscript";
 import { getDataApiUrl } from "@/lib/backend";
 
 const FALLBACK_IMAGE_SIZE = { width: 1080, height: 1080 };
-const GENERATE_TIMEOUT_MS = 180_000;
+const GENERATE_TIMEOUT_MS = 600_000;
 
 type BackendLine = {
   text: string;
   line_id: number;
+  vietnameseText?: string | null;
 };
 
 type BackendMedia = {
@@ -254,6 +255,7 @@ async function mapBackendSegmentToManuscriptSegment(segment: BackendSegment) {
       type: "text",
       text: line.text,
       line_id: line.line_id,
+      vietnameseText: line.vietnameseText ?? undefined,
     })),
     cameraMovement: segment.cameraMovement as
       | "none"

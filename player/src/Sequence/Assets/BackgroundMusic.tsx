@@ -13,8 +13,8 @@ export const BackgroundMusic: FC<Props> = ({ backgroundMusic, volume }) => {
   if (!backgroundMusic) {
     return null;
   }
-  // Cap background music at 5% regardless of what playerConfig passes in
-  const clampedVolume = Math.min(volume ?? 0.05, 0.05);
+  // Cap background music at 15%
+  const clampedVolume = Math.min(volume ?? 0.15, 0.15);
   return (
     <Sequence>
       <Audio src={backgroundMusic} volume={clampedVolume} loop />

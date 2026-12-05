@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4o-mini"
 
     elevenlabs_api_key: str = ""
+    ai33pro_api_key: str = Field(default="", alias="AI33_PRO_API_KEY")
 
     ffmpeg_bin: str = "ffmpeg"
     ffprobe_bin: str = "ffprobe"

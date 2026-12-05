@@ -72,6 +72,7 @@ export const processedManuscriptSchema = z.object({
           type: z.string(),
           text: z.string(),
           displayText: z.string().optional(),
+          vietnameseText: z.string().optional(),
           line_id: z.number(),
           who: z.string(),
           start: z.number(),

@@ -113,9 +113,8 @@ class LLMService:
                             "content": json.dumps({"title": title, "text": text}),
                         },
                     ],
-                    response_format={"type": "json_object"},
                     temperature=0.4,
-                    max_tokens=2000,
+                    max_tokens=4000,
                 )
                 response = self._client.chat.completions.create(**kwargs)
                 break
@@ -131,6 +130,7 @@ class LLMService:
             raise ValueError("LLM request failed after all retries")
 
         raw = response.choices[0].message.content or ""
+        logger.info("[llm] Raw response (first 500 chars): %s", raw[:500])
         if not raw.strip():
             raise ValueError("LLM returned empty response")
 
@@ -145,6 +145,7 @@ class LLMService:
             raise ValueError("OpenAI summarization produced no usable script lines")
 
         vietnamese_lines = [line.strip() for line in parsed.vietnamese_lines if line and line.strip()]
+        logger.info("[llm] vietnamese_lines from LLM (%d): %s", len(vietnamese_lines), vietnamese_lines[:3])
         while len(vietnamese_lines) < len(lines):
             vietnamese_lines.append("")
 

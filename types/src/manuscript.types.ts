@@ -84,6 +84,7 @@ export const textSchema = z.object({
   type: z.string(),
   text: z.string(),
   line_id: z.number(),
+  vietnameseText: z.string().optional(),
 });
 
 export const mediaAssetSchema = z.union([imageSchema, videoSchema, mapSchema]);
