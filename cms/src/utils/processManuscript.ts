@@ -13,7 +13,7 @@ const FALLBACK_IMAGE_SIZE = {
   width: 1080,
   height: 1080,
 };
-const PROCESS_TIMEOUT_MS = 180_000;
+const PROCESS_TIMEOUT_MS = 600_000;
 
 const parsePronunciationText = (text: string): [string, string] => {
   const displayText = text.replace(/\s*\[[^\]]+\]/g, "");
